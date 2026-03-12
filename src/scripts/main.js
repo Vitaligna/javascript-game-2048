@@ -1,86 +1,95 @@
-"use strict";
+'use strict';
 
-// Uncomment the next lines to use your game instance in the browser
-const Game = require("../modules/Game.class");
+const Game = require('../modules/Game.class');
+const { SELECTORS, BUTTON_TEXT, STATUS, KEYS } = require('./constants');
+
 const game = new Game();
 
 function render() {
   const gameBoard = game.getState();
   const score = game.getScore();
-  // eslint-disable-next-line
   const status = game.getStatus();
 
-  const table = document.querySelector("table");
-  const cells = table.getElementsByTagName("td");
+  const table = document.querySelector(SELECTORS.TABLE);
+  const cells = table.getElementsByTagName(SELECTORS.CELLS);
 
   let index = 0;
 
   for (let row = 0; row < gameBoard.length; row++) {
     for (let col = 0; col < gameBoard[row].length; col++) {
-      cells[index].textContent =
-        gameBoard[row][col] === 0 ? "" : gameBoard[row][col];
-      cells[index].className = "field-cell";
+      const value = gameBoard[row][col];
 
-      if (cells[index].textContent !== "") {
-        cells[index].classList.add(`field-cell--${cells[index].textContent}`);
+      cells[index].textContent = value === 0 ? '' : value;
+      cells[index].className = 'field-cell';
+
+      if (value !== 0) {
+        cells[index].classList.add(`field-cell--${value}`);
+        cells[index].classList.add('tile-appear');
       }
+
       index++;
     }
   }
 
-  const scoreElement = document.querySelector(".game-score");
+  const scoreElement = document.querySelector(SELECTORS.SCORE);
 
   scoreElement.textContent = score;
 
-  const messageWin = document.querySelector(".message-win");
-  const messageLose = document.querySelector(".message-lose");
-  const messageStart = document.querySelector(".message-start");
+  const messageWin = document.querySelector(SELECTORS.MESSAGE_WIN);
+  const messageLose = document.querySelector(SELECTORS.MESSAGE_LOSE);
+  const messageStart = document.querySelector(SELECTORS.MESSAGE_START);
 
-  if (status === "win") {
-    messageWin.classList.remove("hidden");
-  } else if (status === "lose") {
-    messageLose.classList.remove("hidden");
+  if (status === STATUS.WIN) {
+    messageWin.classList.remove('hidden');
+  } else if (status === STATUS.LOSE) {
+    messageLose.classList.remove('hidden');
   } else {
-    messageStart.classList.add("hidden");
-    messageLose.classList.add("hidden");
+    messageStart.classList.add('hidden');
+    messageLose.classList.add('hidden');
   }
 }
 
-const button = document.querySelector(".button");
+const button = document.querySelector(SELECTORS.BUTTON);
 
-button.addEventListener("click", () => {
+button.addEventListener('click', () => {
   const buttonText = button.textContent;
 
-  if (buttonText === "Start") {
+  if (buttonText === BUTTON_TEXT.START) {
     game.start();
-    button.textContent = "Restart";
-    button.classList.replace("start", "restart");
+
+    button.textContent = BUTTON_TEXT.RESTART;
+    button.classList.replace('start', 'restart');
+
     render();
   } else {
     game.restart();
     game.start();
+
     render();
   }
 });
 
-document.addEventListener("keydown", (e) => {
-  if (game.getStatus() !== "playing") {
+document.addEventListener('keydown', (e) => {
+  if (game.getStatus() !== STATUS.PLAYING) {
     return;
-  } else {
-    switch (e.key) {
-      case "ArrowRight":
-        game.moveRight();
-        break;
-      case "ArrowLeft":
-        game.moveLeft();
-        break;
-      case "ArrowUp":
-        game.moveUp();
-        break;
-      case "ArrowDown":
-        game.moveDown();
-        break;
-    }
+  }
+
+  switch (e.key) {
+    case KEYS.RIGHT:
+      game.moveRight();
+      break;
+
+    case KEYS.LEFT:
+      game.moveLeft();
+      break;
+
+    case KEYS.UP:
+      game.moveUp();
+      break;
+
+    case KEYS.DOWN:
+      game.moveDown();
+      break;
   }
 
   render();
