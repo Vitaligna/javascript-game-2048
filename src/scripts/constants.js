@@ -1,6 +1,4 @@
-'use strict';
-
-const SELECTORS = {
+export const SELECTORS = {
   TABLE: 'table',
   CELLS: 'td',
   SCORE: '.game-score',
@@ -10,27 +8,29 @@ const SELECTORS = {
   MESSAGE_START: '.message-start',
 };
 
-const BUTTON_TEXT = {
+export const BUTTON_TEXT = {
   START: 'Start',
   RESTART: 'Restart',
 };
 
-const STATUS = {
+export const STATUS = {
   PLAYING: 'playing',
   WIN: 'win',
   LOSE: 'lose',
 };
 
-const KEYS = {
+export const KEYS = {
   RIGHT: 'ArrowRight',
   LEFT: 'ArrowLeft',
   UP: 'ArrowUp',
   DOWN: 'ArrowDown',
 };
 
-module.exports = {
-  SELECTORS,
-  BUTTON_TEXT,
-  STATUS,
-  KEYS,
+export const CLASSES = {
+  CELL: 'field-cell',
+  CELL_NEW: 'field-cell--new',
+  CELL_MERGED: 'field-cell--merged',
+  HIDDEN: 'hidden',
+  BUTTON_START: 'start',
+  BUTTON_RESTART: 'restart',
 };
