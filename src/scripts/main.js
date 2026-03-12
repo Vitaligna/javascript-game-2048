@@ -4,6 +4,7 @@ const Game = require('../modules/Game.class');
 const { SELECTORS, BUTTON_TEXT, STATUS, KEYS } = require('./constants');
 
 const game = new Game();
+let previousBoard = null;
 
 function render() {
   const gameBoard = game.getState();
@@ -18,18 +19,31 @@ function render() {
   for (let row = 0; row < gameBoard.length; row++) {
     for (let col = 0; col < gameBoard[row].length; col++) {
       const value = gameBoard[row][col];
+      const prevValue = previousBoard ? previousBoard[row][col] : 0;
 
-      cells[index].textContent = value === 0 ? '' : value;
-      cells[index].className = 'field-cell';
+      const cell = cells[index];
+
+      cell.textContent = value === 0 ? '' : value;
+
+      cell.className = 'field-cell';
 
       if (value !== 0) {
-        cells[index].classList.add(`field-cell--${value}`);
-        cells[index].classList.add('tile-appear');
+        cell.classList.add(`field-cell--${value}`);
+
+        if (prevValue === 0) {
+          cell.classList.add('tile-appear');
+        }
+
+        if (prevValue !== 0 && value !== prevValue) {
+          cell.classList.add('tile-merge');
+        }
       }
 
       index++;
     }
   }
+
+  previousBoard = gameBoard.map((row) => [...row]);
 
   const scoreElement = document.querySelector(SELECTORS.SCORE);
 
@@ -43,30 +57,26 @@ function render() {
     messageWin.classList.remove('hidden');
   } else if (status === STATUS.LOSE) {
     messageLose.classList.remove('hidden');
-  } else {
-    messageStart.classList.add('hidden');
+  } else if (status === STATUS.PLAYING) {
+    messageWin.classList.add('hidden');
     messageLose.classList.add('hidden');
+    messageStart.classList.add('hidden');
   }
 }
 
 const button = document.querySelector(SELECTORS.BUTTON);
 
 button.addEventListener('click', () => {
-  const buttonText = button.textContent;
-
-  if (buttonText === BUTTON_TEXT.START) {
+  if (button.textContent === BUTTON_TEXT.START) {
     game.start();
-
     button.textContent = BUTTON_TEXT.RESTART;
     button.classList.replace('start', 'restart');
-
-    render();
   } else {
     game.restart();
     game.start();
-
-    render();
   }
+  previousBoard = null;
+  render();
 });
 
 document.addEventListener('keydown', (e) => {
@@ -74,23 +84,15 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  switch (e.key) {
-    case KEYS.RIGHT:
-      game.moveRight();
-      break;
+  const keyMap = {
+    [KEYS.RIGHT]: () => game.moveRight(),
+    [KEYS.LEFT]: () => game.moveLeft(),
+    [KEYS.UP]: () => game.moveUp(),
+    [KEYS.DOWN]: () => game.moveDown(),
+  };
 
-    case KEYS.LEFT:
-      game.moveLeft();
-      break;
-
-    case KEYS.UP:
-      game.moveUp();
-      break;
-
-    case KEYS.DOWN:
-      game.moveDown();
-      break;
+  if (keyMap[e.key]) {
+    keyMap[e.key]();
+    render();
   }
-
-  render();
 });

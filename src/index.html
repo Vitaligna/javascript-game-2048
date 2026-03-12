@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>2048</title>
     <link rel="icon" type="image/png"
-      href="./favicon.png" />
+      href="./images/favicon.ico" />
     <link rel="stylesheet" href="./styles/main.scss" />
   </head>
   <body>
@@ -13,10 +13,10 @@
       <div class="game-header">
         <h1>2048</h1>
         <div class="controls">
-          <p class="info">
-            Score:
+          <div class="info">
+            <span>Score</span>
             <span class="game-score">0</span>
-          </p>
+          </div>
           <button class="button start">Start</button>
         </div>
       </div>
@@ -29,21 +29,18 @@
             <td class="field-cell"></td>
             <td class="field-cell"></td>
           </tr>
-
           <tr class="field-row">
             <td class="field-cell"></td>
             <td class="field-cell"></td>
             <td class="field-cell"></td>
             <td class="field-cell"></td>
           </tr>
-
           <tr class="field-row">
             <td class="field-cell"></td>
             <td class="field-cell"></td>
             <td class="field-cell"></td>
             <td class="field-cell"></td>
           </tr>
-
           <tr class="field-row">
             <td class="field-cell"></td>
             <td class="field-cell"></td>
@@ -54,11 +51,9 @@
       </table>
 
       <div class="message-container">
-        <p class="message message-lose hidden">You lose! Restart the game?</p>
-        <p class="message message-win hidden">Winner! Congrats! You did it!</p>
-        <p class="message message-start">
-          Press "Start" to begin game. Good luck!
-        </p>
+        <p class="message message-lose hidden">You lose! Restart?</p>
+        <p class="message message-win hidden">Winner! Congrats!</p>
+        <p class="message message-start">Press "Start" to begin. Good luck!</p>
       </div>
     </div>
     <script src="scripts/main.js" type="module"></script>
